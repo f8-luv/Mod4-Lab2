@@ -1,6 +1,5 @@
 from django.shortcuts import render
 
-# Create your views here.
 import json
 import logging
 
@@ -12,18 +11,28 @@ from django.views.decorators.http import require_POST
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.permissions import IsAuthenticated
 
-from ratelimit.decorators import ratelimit
+from django_ratelimit.decorators import ratelimit
 
+from .encryption import encrypt
 from .models import PaymentRecord
 from .serializers import PaymentRecordSerializer
 from .permissions import IsOwner
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger('payments')
+
 
 @csrf_exempt
 @require_POST
-@ratelimit(key='ip', rate='5/m', block=True)
+@ratelimit(key='ip', rate='5/m', block=False)
 def login_view(request):
+
+    # Rate limit check (returns JSON instead of HTML 403)
+    if getattr(request, 'limited', False):
+        return JsonResponse({
+            "status": "error",
+            "message": "Too many requests. Try again later."
+        }, status=429)
+
     try:
         data = json.loads(request.body)
     except json.JSONDecodeError:
@@ -31,28 +40,31 @@ def login_view(request):
 
     username = data.get('username', '')
     password = data.get('password', '')
+
     user = authenticate(request, username=username, password=password)
 
     if user is not None:
         logger.info(f"Successful login: {username}")
-        return JsonResponse({'status': 'ok', 'message': 'Login successful'})
+        return JsonResponse({
+            'status': 'ok',
+            'message': 'Login successful'
+        })
+
     else:
         logger.warning(
             f"Failed login attempt for user: {username} "
             f"from IP: {request.META.get('REMOTE_ADDR')}"
         )
-        return JsonResponse(
-            {'status': 'error', 'message': 'Invalid credentials'},
-            status=401
-        )
-
+        return JsonResponse({
+            'status': 'error',
+            'message': 'Invalid credentials'
+        }, status=401)
 
 
 class PaymentRecordViewSet(ModelViewSet):
     serializer_class = PaymentRecordSerializer
 
     def get_queryset(self):
-        # Users only see their own payment records
         return PaymentRecord.objects.filter(
             owner=self.request.user
         ).order_by('-created_at')

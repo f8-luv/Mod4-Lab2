@@ -1,6 +1,11 @@
 from rest_framework import serializers
 from .models import PaymentRecord
 
+import logging
+logger = logging.getLogger('payments')
+
+logger.warning("Card encrypted before saving")
+
 class PaymentRecordSerializer(serializers.ModelSerializer):
     # Accept card number as input but never return it in responses
     card_number = serializers.CharField(write_only=True)

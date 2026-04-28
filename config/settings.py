@@ -135,7 +135,7 @@ PASSWORD_HASHERS = [
     'django.contrib.auth.hashers.BCryptSHA256PasswordHasher',
 ]
 
-FERNET_KEY = b'gKgwz05BNXPZkKYH2_dIZ_GdVbUreeN2ILJ6wOQPJLo='
+ENCRYPTION_KEY = b'gKgwz05BNXPZkKYH2_dIZ_GdVbUreeN2ILJ6wOQPJLo='
 
 LOGGING = {
     'version': 1,

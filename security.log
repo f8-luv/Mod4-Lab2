@@ -1,0 +1,17 @@
+[WARNING] 2026-04-28 21:08:48 | serializers | Card encrypted before saving
+[WARNING] 2026-04-28 21:14:43 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:17:31 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:17:33 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:17:34 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:17:36 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:17:37 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:17:39 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:20:25 | serializers | Card encrypted before saving
+[WARNING] 2026-04-28 21:20:29 | serializers | Card encrypted before saving
+[WARNING] 2026-04-28 21:20:34 | serializers | Card encrypted before saving
+[WARNING] 2026-04-28 21:20:35 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:20:39 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:20:41 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:20:42 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:20:43 | views | Failed login attempt for user: admin from IP: 127.0.0.1
+[WARNING] 2026-04-28 21:29:14 | serializers | Card encrypted before saving

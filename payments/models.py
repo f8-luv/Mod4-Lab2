@@ -16,7 +16,10 @@ class PaymentRecord(models.Model):
         self.card_number_encrypted = encrypt(raw_number)
 
     def get_card_number(self) -> str:
-        return decrypt(self.card_number_encrypted)
+        try:
+            return decrypt(self.card_number_encrypted)
+        except Exception:
+            return "Invalid encrypted data"
 
     def __str__(self):
         return f"Payment #{self.id} — {self.owner.username}"

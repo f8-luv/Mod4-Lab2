@@ -1,7 +1,7 @@
 from cryptography.fernet import Fernet
 from django.conf import settings
 
-cipher = Fernet(settings.FERNET_KEY)
+cipher = Fernet(settings.ENCRYPTION_KEY)
 
 def encrypt(data):
     return cipher.encrypt(data.encode())
